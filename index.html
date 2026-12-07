@@ -1233,10 +1233,12 @@ board.addEventListener('click',async e=>{const b=e.target.closest('.hide');if(!b
 const exportImg=()=>{const c=document.createElement('canvas');c.width=c.height=260;c.getContext('2d').drawImage(cv,0,0,260,260);let u=c.toDataURL('image/webp',.72);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.75);return u};
 $('#pin').addEventListener('click',async()=>{const text=$('#ntext').value.trim(),name=$('#nname').value.trim();if(!strokes.length&&!text){dst.textContent='Draw or write something first.';return}
  const n={img:strokes.length?exportImg():'',text,name,rot:Math.round((Math.random()*8-4)*10)/10,t:Date.now(),hidden:false};const btn=$('#pin');btn.disabled=true;sfx.pin();
- try{if(db){await db.collection('doodles').add(n);dst.textContent='Pinned. Everyone can see it now.'}else{local.unshift({n,id:null});render(local);dst.textContent='Pinned on this device. The shared wall opens when you view the site signed in.'}strokes=[];redraw();$('#ntext').value=''}
- catch(err){dst.textContent=err&&err.code==='quota_exceeded'?'The wall is full right now.':'Could not pin that. You may only have view access to this page.'}btn.disabled=false});
-(async()=>{if(!window.claude||!claude.use)return;let user=null;try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);owner=(await user?.isOwner())??false}catch(e){db=null}
- if(!db){dst.textContent='The shared wall needs you signed in. Notes you pin stay on this device for now.';return}
+ try{if(db){await db.collection('doodles').add(n);dst.textContent='Pinned. Everyone can see it now.'}else{local.unshift({n,id:null});render(local);dst.textContent='Pinned on this device. The shared wall is offline right now.'}strokes=[];redraw();$('#ntext').value=''}
+ catch(err){dst.textContent=err&&err.code==='quota_exceeded'?'The wall is full right now.':'Could not pin that. Try a smaller doodle or shorter note.'}btn.disabled=false});
+const FB={apiKey:'AIzaSyDOS3MV732OcXqvq0SCG_rJhtHETu-XpDg',authDomain:'renukajoag-wall.firebaseapp.com',projectId:'renukajoag-wall',appId:'1:755497256987:web:072c5396b90d819f4f90be'};
+(async()=>{const load=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.async=true;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+ try{if(FB.projectId.startsWith('__'))throw 0;const V='https://www.gstatic.com/firebasejs/10.14.1/';await load(V+'firebase-app-compat.js');await load(V+'firebase-firestore-compat.js');firebase.initializeApp(FB);db=firebase.firestore()}catch(e){db=null}
+ if(!db){dst.textContent='The shared wall could not connect. Notes you pin stay on this device for now.';return}
  window.__db=db;window.__votesInit&&window.__votesInit(db);
  const tm=setTimeout(()=>dst.textContent='The wall is taking a while to load.',10000);
  db.collection('doodles').orderBy('t','desc').limit(80).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(tm);if(dst.textContent.startsWith('The wall is taking'))dst.textContent=''}render(s.docs.map(d=>({n:d.data(),id:d.id})))},()=>{clearTimeout(tm);dst.textContent='The wall could not load.'})})();
