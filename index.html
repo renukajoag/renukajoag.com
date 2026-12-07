@@ -565,12 +565,12 @@ footer{border-top:1.5px solid var(--ink);padding:20px max(3vw,14px);display:flex
 
 /* work: a field of colour blocks that drift; the one you point at takes the room */
 .field{display:flex;flex-direction:column;height:clamp(460px,76vh,760px);margin-top:8px;border-radius:14px;overflow:hidden}
-.frow{display:flex;flex:var(--rg,1) 1 0;min-height:0;transition:flex-grow 1.2s var(--ex)}
-.blk{flex:var(--g,1) 1 0;min-width:0;position:relative;background:var(--bg);color:var(--fg);border:0;border-radius:0;padding:clamp(12px,1.4vw,22px);display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;overflow:hidden;font:inherit;transition:flex-grow 1.2s var(--ex);clip-path:inset(100% 0 0 0)}
-.field.in .blk{clip-path:inset(0);transition:flex-grow 1.2s var(--ex),clip-path 1s var(--ex) calc(var(--i)*80ms)}
+.frow{display:flex;flex:var(--rg,1) 1 0;min-height:0;transition:flex-grow .7s var(--ex)}
+.blk{flex:var(--g,1) 1 0;min-width:min(160px,22%);position:relative;background:var(--bg);color:var(--fg);border:0;border-radius:0;padding:clamp(12px,1.4vw,22px);display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;overflow:hidden;font:inherit;transition:flex-grow .7s var(--ex);clip-path:inset(100% 0 0 0)}
+.field.in .blk{clip-path:inset(0);transition:flex-grow .7s var(--ex),clip-path 1s var(--ex) calc(var(--i)*80ms)}
 .blk .top{display:flex;justify-content:space-between;gap:8px;opacity:.7}
 .blk .lab{display:block}
-.blk .nm{display:block;font:800 clamp(22px,2.6vw,44px)/.92 var(--disp);font-stretch:62%;text-transform:uppercase;letter-spacing:.005em;max-width:12ch}
+.blk .nm{display:block;font:800 clamp(20px,2.2vw,38px)/.92 var(--disp);overflow-wrap:anywhere;font-stretch:62%;text-transform:uppercase;letter-spacing:.005em;max-width:12ch}
 .blk .ty{display:block;margin-top:8px;font:500 clamp(12px,.95vw,14px)/1.3 var(--sans);opacity:.78;max-width:30ch}
 .blk .go{display:block;margin-top:12px;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .6s var(--ex)}
 .blk>svg{position:absolute;right:clamp(12px,1.4vw,22px);top:50%;width:clamp(36px,4vw,64px);height:auto;margin-top:calc(clamp(36px,4vw,64px)/-2);opacity:0;transform:scale(.6) rotate(-10deg);transition:opacity .4s ease,transform .7s var(--ex)}
@@ -780,7 +780,7 @@ body{background:#f6f0e6}
    <div class="ccols">
     <div><span class="mono">© Renuka Joag 2026</span><p>Visual designer &amp; researcher in Pune, India. Brand identities, editorial systems and campaigns, rooted in cultural research.</p></div>
     <div><span class="mono">Currently</span><p>Open to roles, 2026. Usually replies within a day or two.</p></div>
-    <div><span class="mono">Find me</span><ul class="clinks"><li><a href="mailto:i.renukajoag@gmail.com">Email</a></li><li><a href="https://www.behance.net/renukajoag1" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.linkedin.com/in/renuka-joag-2a233923b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#" id="ccv">Résumé</a></li><li><a href="https://www.instagram.com/rainn.allday/" target="_blank" rel="noopener">Instagram · makeup</a></li></ul></div>
+    <div><span class="mono">Find me</span><ul class="clinks"><li><a href="mailto:i.renukajoag@gmail.com">Email</a></li><li><a href="tel:+919511698806">+91 95116 98806</a></li><li><a href="https://www.behance.net/renukajoag1" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.linkedin.com/in/renuka-joag-2a233923b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#" id="ccv">Résumé</a></li><li><a href="https://www.instagram.com/rainn.allday/" target="_blank" rel="noopener">Instagram · makeup</a></li></ul></div>
    </div>
    <div class="bigname" id="bigname" role="img" aria-label="Renuka Joag"></div>
   </div>
@@ -952,7 +952,7 @@ function tube(x,W,H,p,o={}){const [wall,glow]=tubeAt(p),M=Math.hypot(W,H),vx=W*(
  const a=Math.max(0,(p-.66)/.16),b=Math.max(0,(p-.84)/.16);
  if(a>0&&b<1){const r=M*.04+M*.2*Math.min(1,a);x.fillStyle=tRgb([150,206,60]);x.beginPath();x.arc(vx,vy,r,0,6.2832);x.fill()}
  if(b>0){const r=M*.24+M*.9*b*b*b;x.fillStyle=tRgb([86,16,66]);x.beginPath();x.arc(vx+(cx-vx)*b,vy+(cy-vy)*b,r,0,6.2832);x.fill()}}
-{const L=$('#loader'),cv=$('#kal'),x=cv.getContext('2d'),pct=$('#kpct'),big=$('#kbn');let seen=false;try{seen=!!localStorage.getItem('rj-seen');localStorage.setItem('rj-seen','1')}catch(e){}const slow=(navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency||8)<=4;const D=reduce?0:seen?900:slow?1800:2600;let W=0,H=0,done=false,t0=0;
+{const L=$('#loader'),cv=$('#kal'),x=cv.getContext('2d'),pct=$('#kpct'),big=$('#kbn');const slow=(navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency||8)<=4;const D=reduce?1200:slow?2200:2800;let W=0,H=0,done=false,t0=0;
  // the far end of the tube follows the pointer (or a finger), eased so the whole tube bends toward it
  let tx=0,ty=0,lx=0,ly=0;const aim=(cx,cy)=>{tx=Math.max(-.4,Math.min(.4,cx/W-.5));ty=Math.max(-.54,Math.min(.28,cy/H-.64))};
  L.addEventListener('pointermove',e=>aim(e.clientX,e.clientY),{passive:true});L.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)aim(t.clientX,t.clientY)},{passive:true});
@@ -961,7 +961,7 @@ function tube(x,W,H,p,o={}){const [wall,glow]=tubeAt(p),M=Math.hypot(W,H),vx=W*(
  const finish=()=>{if(done)return;done=true;scrollTo(0,0);document.body.classList.remove('locked');document.body.classList.add('land');L.classList.add('out');setTimeout(()=>L.remove(),500)};
  const tick=now=>{if(done)return;if(!t0)t0=now;const p=Math.min(1,(now-t0)/D);draw(p);if(p<1)requestAnimationFrame(tick);else finish()};
  $('#skip').addEventListener('click',finish);addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
- if(reduce){draw(.12);setTimeout(finish,500)}else requestAnimationFrame(tick);}
+ if(reduce){draw(.5);setTimeout(finish,1400)}else requestAnimationFrame(tick);}
 /* project reveal: a short stretch of the same tube behind the project's name */
 const wipeTube=ms=>{const c=$('#wcv');if(!c||reduce)return;const x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);const p0=Math.random()*.5,t0=performance.now();
  const f=now=>{const k=Math.min(1,(now-t0)/ms);tube(x,W,H,p0+k*.3,{end:false,speed:2.2});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -1030,10 +1030,10 @@ function buildGrid(){const per=Math.ceil(books.length/2);const rows=[books.slice
  new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){field.classList.add('in');o.disconnect()}}),{rootMargin:'0px 0px -15% 0px'}).observe(field);
  let hot=null,vis=false;const pick=a=>a[Math.floor(Math.random()*a.length)];
  const drift=()=>{if(hot||!vis||reduce)return;rowsEl.forEach(r=>r.style.setProperty('--rg',pick([.75,1,1.25,1.5])));blks.forEach(b=>b.style.setProperty('--g',pick([.7,1,1.4,2,2.6])))};
- new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.2}).observe(field);setInterval(drift,2600);setTimeout(drift,1400);
- const focus=b=>{hot=b;const row=b.parentElement;rowsEl.forEach(r=>r.style.setProperty('--rg',r===row?1.9:.7));blks.forEach(x=>x.style.setProperty('--g',x===b?4:(x.parentElement===row?.8:1)));blks.forEach(x=>x.classList.toggle('hot',x===b))};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.2}).observe(field);
+ const focus=b=>{hot=b;const row=b.parentElement;rowsEl.forEach(r=>r.style.setProperty('--rg',r===row?1.35:.85));blks.forEach(x=>x.style.setProperty('--g',x===b?1.8:1));blks.forEach(x=>x.classList.toggle('hot',x===b))};
  blks.forEach(b=>{b.addEventListener('pointerenter',()=>{if(fine){focus(b);sfx.slide()}});b.addEventListener('focus',()=>focus(b))});
- field.addEventListener('pointerleave',()=>{hot=null;blks.forEach(x=>x.classList.remove('hot'));drift()});
+ field.addEventListener('pointerleave',()=>{hot=null;blks.forEach(x=>{x.classList.remove('hot');x.style.setProperty('--g',1)});rowsEl.forEach(r=>r.style.setProperty('--rg',1))});
  $('#wgrid').addEventListener('click',e=>{const t=e.target.closest('.blk');if(t){sfx.page();goProject(+t.dataset.i)}});
 }
 
