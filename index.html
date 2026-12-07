@@ -110,6 +110,7 @@ body.scrolled .fsnd{opacity:0;pointer-events:none}
 .tune .tp[hidden]{display:block;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;visibility:hidden}
 .tune .tp iframe{display:block;width:100%;height:80px;border:0}
 body.locked .tune{opacity:0;pointer-events:none}
+body:not(.scrolled) .tune:not(.open){opacity:0;pointer-events:none}.tune{transition:opacity .3s}
 @media(max-width:600px){.tune{left:12px;bottom:12px;transition:opacity .3s}body:not(.scrolled) .tune:not(.open){opacity:0;pointer-events:none}.tune .sndb{padding:5px;min-width:44px;min-height:44px;justify-content:center}.tune .sndb .mono{display:none}.tune .sndb .rec{width:32px;height:32px}
  .clinks a,footer a{display:inline-flex;align-items:center;min-height:44px}.pin,nav.top .brand{min-height:44px;display:inline-flex;align-items:center}}
 @media(max-width:760px){.links{display:none}}
@@ -662,7 +663,7 @@ nav.top{background:color-mix(in srgb,var(--paper) 80%,transparent)}
 .clinks span{opacity:.55;text-decoration-style:dashed}
 @media (hover:hover) and (pointer:fine){.clinks a:hover{color:var(--a-lime)}}
 .bigname{position:relative;margin-top:clamp(28px,5vw,70px);white-space:nowrap;font:400 var(--bf,140px)/.86 "Bagel Fat One",var(--disp);color:#f8efe4;letter-spacing:-.02em;text-align:center;user-select:none}
-.bigname .L{position:relative;display:inline-block}.bigname .bw{display:inline-block}
+.bigname .L{position:relative;display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}.bigname .bw{display:inline-block}
 .bigname .sp{display:inline-block;width:.22em}
 .eye{position:absolute;border-radius:50%;background:#f8efe4;pointer-events:none}
 .eye i{position:absolute;left:50%;top:50%;width:70%;height:70%;margin:-35% 0 0 -35%;border-radius:50%;background:#141414;transform:translate(var(--ex,0px),var(--ey,0px))}
@@ -918,18 +919,20 @@ const nb=$('#namebox'),nh=$('#name');
 const rows=[['R','E','N','U','K','A'],['J','O','A','G']];
 const pinkAt={1:[1],0:[3]}; // one pink letter per row, like a printer's second colour
 nh.innerHTML=rows.map((r,ri)=>`<div class="row" data-r="${ri}">${r.map((c,i)=>`<span class="lt${(pinkAt[ri]||[]).includes(i)?' pk':''}" aria-hidden="true">${c}</span>`).join('')}</div>`).join('');
-const rowEls=$$('#name .row');let L=[];let NW=[];let boxW=0,boxH=0,F=200;
+const rowEls=$$('#name .row');let L=[];let NW=[];let boxW=0,boxH=0,F=200,UW=0,YS=1;
 let px=-1,boost=0,drag=null;
-function layout(){boxW=nb.clientWidth;boxH=nb.clientHeight;const rh=boxH/2;F=rh/0.92;nb.style.setProperty('--F',F+'px');
- rowEls.forEach((r,ri)=>{r.style.top=(ri*rh)+'px';r.style.height=rh+'px'});
- L=rowEls.map(r=>[...r.children]);NW=L.map(row=>row.map(el=>{el.style.transform='none';return el.getBoundingClientRect().width||F*.6}));}
+function layout(){boxW=nb.clientWidth;boxH=nb.clientHeight;if(!boxW||!boxH)return;nb.style.setProperty('--F','100px');
+ L=rowEls.map(r=>[...r.children]);const N100=L.map(row=>row.map(el=>{el.style.transform='none';return el.getBoundingClientRect().width||60}));
+ const r0=N100[0].reduce((a,b)=>a+b,0)/100;F=Math.max(24,Math.min(boxH/2/0.92,boxW/(r0*.82)));UW=Math.min(boxW,r0*F*1.25);nb.style.setProperty('--F',F+'px');
+ YS=Math.min(1.45,Math.max(1,boxH/(2*F*.92)));const rh=F*.92*YS,y0=Math.max(0,(boxH-2*rh)/2);rowEls.forEach((r,ri)=>{r.style.top=(y0+ri*rh)+'px';r.style.height=rh+'px'});
+ NW=N100.map(row=>row.map(w=>w*F/100));}
 let heroVis=true;new IntersectionObserver(e=>{heroVis=e[0].isIntersecting}).observe(nb);
 function frame(now){if(!heroVis){requestAnimationFrame(frame);return}const t=reduce?0:now/1000;
- L.forEach((row,ri)=>{const rh=boxH/2;let ws=row.map((el,i)=>{let w=1+.3*Math.sin(t*.9+i*1.9+ri*2.3)+.1*Math.sin(t*1.6+i*.7);return Math.max(.35,w)});
+ L.forEach((row,ri)=>{const rh=F*.92*YS;let ws=row.map((el,i)=>{let w=1+.18*Math.sin(t*.9+i*1.9+ri*2.3)+.06*Math.sin(t*1.6+i*.7);return Math.max(.6,w)});
   // the letter under the cursor gets fat
-  if(px>=0){let x=0;const tot=ws.reduce((a,b)=>a+b,0);ws=ws.map(w=>{const cx=(x+w/2)/tot*boxW;x+=w;const d=(cx-px)/(boxW/row.length);return w*(1+boost*1.6*Math.exp(-d*d*1.4))})}
+  if(px>=0){let x=0;const tot=ws.reduce((a,b)=>a+b,0);ws=ws.map(w=>{const cx=(x+w/2)/tot*UW;x+=w;const d=(cx-px)/(UW/row.length);return w*(1+boost*1.2*Math.exp(-d*d*1.4))})}
   const tot=ws.reduce((a,b)=>a+b,0);let x=0;
-  row.forEach((el,i)=>{const a=ws[i]/tot*boxW;const sx=a/NW[ri][i];const sy=1.02+.1*Math.sin(t*1.6+i*2.7+ri)-(ws[i]/tot*row.length-1)*.06;el.style.transform=`translate(${x.toFixed(1)}px,${(ri===0?rh*.1:rh*.12).toFixed(1)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;x+=a})});
+  row.forEach((el,i)=>{const a=ws[i]/tot*UW;const sx=a/NW[ri][i];const sy=1.02+.1*Math.sin(t*1.6+i*2.7+ri)-(ws[i]/tot*row.length-1)*.06;el.style.transform=`translate(${x.toFixed(1)}px,${(ri===0?rh*.1:rh*.12).toFixed(1)}px) scale(${sx.toFixed(3)},${(sy*YS).toFixed(3)})`;x+=a})});
  boost+=((px>=0?1:0)-boost)*.08;
  requestAnimationFrame(frame)}
 const fit=()=>{layout()};
@@ -961,7 +964,7 @@ function tube(x,W,H,p,o={}){const [wall,glow]=tubeAt(p),M=Math.hypot(W,H),vx=W*(
  const finish=()=>{if(done)return;done=true;scrollTo(0,0);document.body.classList.remove('locked');document.body.classList.add('land');L.classList.add('out');setTimeout(()=>L.remove(),500)};
  const tick=now=>{if(done)return;if(!t0)t0=now;const p=Math.min(1,(now-t0)/D);draw(p);if(p<1)requestAnimationFrame(tick);else finish()};
  $('#skip').addEventListener('click',finish);addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
- if(reduce){draw(.5);setTimeout(finish,1400)}else requestAnimationFrame(tick);}
+ if(reduce){draw(.5);setTimeout(finish,1400)}else requestAnimationFrame(tick);setTimeout(finish,D+1500);}
 /* project reveal: a short stretch of the same tube behind the project's name */
 const wipeTube=ms=>{const c=$('#wcv');if(!c||reduce)return;const x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);const p0=Math.random()*.5,t0=performance.now();
  const f=now=>{const k=Math.min(1,(now-t0)/ms);tube(x,W,H,p0+k*.3,{end:false,speed:2.2});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -1141,7 +1144,7 @@ buildGrid();
    holes(L.textContent,fam).forEach(h=>{const e=document.createElement('span');e.className='eye';e.innerHTML='<i></i>';const r=h.r*fs*1.3;
    e.style.width=e.style.height=(2*r)+'px';e.style.left=(h.x*adv-r)+'px';e.style.top=(base-(1-h.y)*fs-r)+'px';L.appendChild(e);eyes.push({e,i:e.firstChild,r,cx:0,cy:0,tx:0,ty:0})})})};
  let mx=innerWidth/2,my=innerHeight*.3,raf=0,vis=false;
- const look=()=>{eyes.forEach(o=>{const b=o.e.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1,m=Math.min(o.r*.3,d*.08);o.tx=dx/d*m;o.ty=dy/d*m;o.cx+=(o.tx-o.cx)*.18;o.cy+=(o.ty-o.cy)*.18;o.i.style.setProperty('--ex',o.cx.toFixed(1)+'px');o.i.style.setProperty('--ey',o.cy.toFixed(1)+'px')});raf=vis&&!reduce?requestAnimationFrame(look):0};
+ const look=()=>{eyes.forEach(o=>{const b=o.e.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1,m=Math.min(o.r*.55,d*.15);o.tx=dx/d*m;o.ty=dy/d*m;o.cx+=(o.tx-o.cx)*.18;o.cy+=(o.ty-o.cy)*.18;o.i.style.setProperty('--ex',o.cx.toFixed(1)+'px');o.i.style.setProperty('--ey',o.cy.toFixed(1)+'px')});const fs2=parseFloat(getComputedStyle(bn).fontSize)||100;bn.querySelectorAll('.L').forEach(L=>{const b=L.getBoundingClientRect(),dx=mx-(b.left+b.width/2),dy=my-(b.top+b.height/2),d=Math.hypot(dx,dy)||1,h=b.height||fs2,k=Math.max(0,1-d/(h*3));L.style.transform='translate('+(dx/d*k*h*.06).toFixed(1)+'px,'+(dy/d*k*h*.06).toFixed(1)+'px) rotate('+(dx/d*k*5).toFixed(2)+'deg)'});raf=vis&&!reduce?requestAnimationFrame(look):0};
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(vis&&!raf&&!reduce)raf=requestAnimationFrame(look)},{passive:true});
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(look)}).observe(bn);
  (document.fonts?document.fonts.load('400 100px "Bagel Fat One"'):Promise.resolve()).then(()=>{place();look()});let lastW=0;new ResizeObserver(()=>{if(bn.clientWidth!==lastW){lastW=bn.clientWidth;place()}}).observe(bn);
