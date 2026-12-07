@@ -59,6 +59,7 @@ LAYOUT: plain ground, generous gaps (sections 140px apart); content to 1280px.
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
 body.locked{overflow:hidden}
+html:has(body.locked),html:has(dialog[open]){overflow:hidden}
 img{display:block;max-width:100%}
 ::selection{background:var(--pink);color:var(--ink)}
 html{scrollbar-color:var(--ink) var(--paper);accent-color:var(--pink)}
