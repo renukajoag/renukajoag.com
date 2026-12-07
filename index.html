@@ -110,6 +110,8 @@ body.scrolled .fsnd{opacity:0;pointer-events:none}
 .tune .tp[hidden]{display:block;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;visibility:hidden}
 .tune .tp iframe{display:block;width:100%;height:80px;border:0}
 body.locked .tune{opacity:0;pointer-events:none}
+@media(max-width:600px){.tune{left:12px;bottom:12px;transition:opacity .3s}body:not(.scrolled) .tune{opacity:0;pointer-events:none}.tune .sndb{padding:5px;min-width:44px;min-height:44px;justify-content:center}.tune .sndb .mono{display:none}.tune .sndb .rec{width:32px;height:32px}
+ .clinks a,footer a{display:inline-flex;align-items:center;min-height:44px}.pin,nav.top .brand{min-height:44px;display:inline-flex;align-items:center}}
 @media(max-width:760px){.links{display:none}}
 
 /* hero: the name block */
@@ -131,6 +133,7 @@ body.locked .tune{opacity:0;pointer-events:none}
 @media (hover:hover) and (pointer:fine){.btn.p:hover{background:var(--p-porcelain-200);color:var(--p-ink-900)}.btn.s:hover{background:var(--p-ink-800)}}
 .btn:active{transform:scale(.96)}
 @media(max-width:700px){.htop{grid-template-columns:minmax(0,1fr) auto;padding-right:120px}.htop span:nth-child(2){display:none}}
+@media(max-width:600px){.htop{grid-template-columns:minmax(0,1fr);gap:4px;padding-right:130px;font-size:11px;line-height:1.3}.htop span:last-child{text-align:left}}
 .drag{position:absolute;right:0;bottom:-4px;color:var(--mut);pointer-events:none;transition:opacity .4s ease}
 .namebox:hover .drag{opacity:0}
 
@@ -171,6 +174,15 @@ body.locked .tune{opacity:0;pointer-events:none}
 .pfbar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px max(3vw,14px);background:linear-gradient(var(--paper) 60%,transparent)}
 .pfbar button{border:0;background:none;padding:6px 0;font:inherit}
 .pfbar .brand{font:400 22px/1 var(--name)}
+.pfbar button{min-height:44px;color:inherit;cursor:pointer}
+.pfr{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.pfr #pfprev,.pfr #pfnext{color:var(--mut);transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.pfr #pfprev:hover,.pfr #pfnext:hover{color:var(--ink)}}
+.prevp{display:block;margin-top:clamp(120px,14vw,200px);border:0;background:none;padding:12px 0;font:inherit;color:var(--mut);cursor:pointer;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prevp+.nextp{margin-top:12px}
+@media (hover:hover) and (pointer:fine){.prevp:hover{color:var(--ink)}}
+.keep{white-space:nowrap}
+@media(max-width:600px){.dk{display:none}.pfr{gap:18px}.pfbar{padding:8px 14px}.keep{display:none}}
 .pfin:focus{outline:none}
 .pfin{max-width:1280px;margin:0 auto;padding:40px max(3vw,14px) 120px}
 .pfhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,96px);align-items:start;min-height:72vh}
@@ -503,6 +515,7 @@ footer{border-top:1.5px solid var(--ink);padding:20px max(3vw,14px);display:flex
 .fig figcaption .mono{display:block;margin-top:4px;font-size:11px;text-transform:uppercase;color:var(--mut)}
 .lb{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s ease}
 .lb.on{opacity:1}
+.lb[hidden]{display:none}
 .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
 .lbf{position:relative;overflow:hidden;aspect-ratio:var(--ar);width:min(100%,calc(82vh * var(--ar)));border-radius:var(--pf-fig-r);background:var(--tile);cursor:zoom-out}
 .lbf img{display:block;width:100%;height:auto}
@@ -675,7 +688,7 @@ body{background:#f6f0e6}
  <button class="sndb" aria-pressed="false"><span class="rec" aria-hidden="true"></span><span class="mono sndl">Sound off</span></button>
 </nav>
 <button class="sndb fsnd" id="snd" aria-pressed="false"><span class="rec" aria-hidden="true"></span><span class="mono sndl">Sound off</span></button>
-<div class="tune" id="tune"><div class="tp" id="tunep" hidden></div><button class="sndb" id="tuneb" aria-expanded="false" aria-controls="tunep"><span class="rec" aria-hidden="true"></span><span class="mono">&#9835; Here Comes the Sun</span></button></div>
+<div class="tune" id="tune"><div class="tp" id="tunep" hidden></div><button class="sndb" id="tuneb" aria-expanded="false" aria-controls="tunep" aria-label="Here Comes the Sun, open music player"><span class="rec" aria-hidden="true"></span><span class="mono">&#9835; Here Comes the Sun</span></button></div>
 <script>(()=>{const b=document.getElementById('tuneb'),p=document.getElementById('tunep');b.addEventListener('click',()=>{if(!p.firstChild){const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/track/6dGnYIeXmHdcikdzNNDMm2?utm_source=generator&theme=0';f.title='Here Comes the Sun, The Beatles, on Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';p.appendChild(f)}const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o)})})()</script>
 
 <main>
@@ -788,13 +801,14 @@ body{background:#f6f0e6}
 <dialog id="cvdlg" aria-label="Résumé"><div class="fbwrap"><div class="fbhead"><div><h3>Résumé</h3><p>Visual designer &amp; researcher. A PDF download arrives once the site is hosted; for now, here are both pages.</p><a class="bh" href="mailto:i.renukajoag@gmail.com">Email me for the PDF<span class="arr" aria-hidden="true">→</span></a></div><button class="x" id="cvx" aria-label="Close">✕</button></div><div class="cvpages"><img src="cv-1.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="Résumé page 1"><img src="cv-2.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="Résumé page 2"></div></div></dialog>
 <dialog id="pf" aria-label="Project">
  <div class="wipe" id="wipe" aria-hidden="true"><b></b></div><div class="pfprog" id="pfprog" aria-hidden="true"></div>
- <div class="pfbar mono"><button class="brand" id="pfhome" aria-label="Close project, back to the site">RJ</button><button id="pfx">← Back to index</button></div>
+ <div class="pfbar mono"><button class="brand" id="pfhome" aria-label="Close project, back to the site">RJ</button><div class="pfr"><button id="pfprev" aria-label="Previous project">‹ Prev</button><button id="pfnext" aria-label="Next project">Next ›</button><button id="pfx">← Back<span class="dk"> to index</span></button></div></div>
  <div class="pfin" id="pfin" tabindex="-1" autofocus></div>
  <div class="keep mono" aria-hidden="true"><span>Keep scrolling</span><b id="pfpct">000%</b></div>
 </dialog>
 
 <script>
 {
+const deepSlug=(/^#work\/([\w-]+)/.exec(location.hash)||[])[1]||null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1017,12 +1031,13 @@ function buildGrid(){const per=Math.ceil(books.length/2);const rows=[books.slice
  const focus=b=>{hot=b;const row=b.parentElement;rowsEl.forEach(r=>r.style.setProperty('--rg',r===row?1.9:.7));blks.forEach(x=>x.style.setProperty('--g',x===b?4:(x.parentElement===row?.8:1)));blks.forEach(x=>x.classList.toggle('hot',x===b))};
  blks.forEach(b=>{b.addEventListener('pointerenter',()=>{if(fine){focus(b);sfx.slide()}});b.addEventListener('focus',()=>focus(b))});
  field.addEventListener('pointerleave',()=>{hot=null;blks.forEach(x=>x.classList.remove('hot'));drift()});
- $('#wgrid').addEventListener('click',e=>{const t=e.target.closest('.blk');if(t){sfx.page();openProject(+t.dataset.i)}});
+ $('#wgrid').addEventListener('click',e=>{const t=e.target.closest('.blk');if(t){sfx.page();goProject(+t.dataset.i)}});
 }
 
 /* ---------- project file: header, then figures revealed as you scroll ---------- */
 const pf=$('#pf'),pfin=$('#pfin');let figIO=null;
-function renderPf(i){const b=books[i],n=books.length,N=k=>String(k+1).padStart(3,'0');const nx=(i+1)%n;
+let curI=-1;
+function renderPf(i){curI=i;const b=books[i],n=books.length,N=k=>String(k+1).padStart(3,'0');const nx=(i+1)%n,pv=(i-1+n)%n;
  const arOf=m=>m.kind?m.ar:m.slice?(m.w*(m.sx?m.sx[1]-m.sx[0]:1))/(m.h*(m.slice[1]-m.slice[0])):m.crop?m.crop.ar:m.w/m.h;
  const imgTag=(m,alt,sizes,lazy)=>{const st=m.slice?`top:${(-100*m.slice[0]/(m.slice[1]-m.slice[0])).toFixed(3)}%`+(m.sx?`;width:${(100/(m.sx[1]-m.sx[0])).toFixed(3)}%;left:${(-100*m.sx[0]/(m.sx[1]-m.sx[0])).toFixed(3)}%`:''):m.crop?`object-position:${m.crop.pos}`:'';
   return `<img src="${m.s}"${m.set?` srcset="${m.set}" sizes="${sizes}"`:''} width="${m.w}" height="${m.h}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async"${st?` style="${st}"`:''}>`};
@@ -1038,6 +1053,7 @@ function renderPf(i){const b=books[i],n=books.length,N=k=>String(k+1).padStart(3
   <div class="figs hero">${b.hero.length?rows(b.hero,false):`<div class="fset w-mid al-c"><figure class="fig"><div class="frame"><div class="cover" style="--c:${b.c};--t:${b.x}"><span class="mono">${esc(b.tags.join(' · '))}</span><b>${esc(b.t)}</b><span class="mono">Renuka Joag</span></div></div></figure></div>`}</div></header>
   <section class="pfintro"><div class="txt">${b.intro.map(t=>`<p>${esc(t)}</p>`).join('')}</div><aside><dl class="spec">${spec.map((r,k)=>`<div style="--k:${k}"><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl><a class="bh" href="https://www.behance.net/${b.link||'renukajoag1'}" target="_blank" rel="noopener">${b.link?'View on Behance':'More on my Behance'}<span class="arr" aria-hidden="true">↗</span></a></aside></section>
   ${b.secs.map(sc=>`<section class="pfsec"><h4>${esc(sc.h)}</h4><div class="figs">${rows(sc.rows,true)}</div></section>`).join('')}${b.hero.length?'':later}
+  <button class="prevp mono" data-i="${pv}">← Previous · ${esc(books[pv].t)}</button>
   <button class="nextp" data-i="${nx}"><span class="mono">Next project · N°${N(nx)}</span><b>${esc(books[nx].t)} →</b>${books[nx].cover?(c=>`<span class="peek" aria-hidden="true" style="--ar:${arOf(c)}"><img src="${c.s.replace('/project_modules/fs/','/project_modules/max_1200/')}" alt="" loading="lazy"${c.crop?` style="object-position:${c.crop.pos}"`:''}></span>`)(books[nx].cover):''}</button>`;
  pf.scrollTop=0;
  figIO&&figIO.disconnect();figIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');figIO.unobserve(en.target)}}),{root:pf,rootMargin:'0px 0px -10% 0px'});
@@ -1063,7 +1079,7 @@ pf.addEventListener('cancel',e=>{if(!lb.hidden){e.preventDefault();lbClose()}});
 pf.addEventListener('close',()=>{lb.hidden=true;lb.classList.remove('on');pf.style.overflow=''});
 {let x0=null;lb.addEventListener('pointerdown',e=>{x0=e.clientX});lb.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50){lbShow(lbAt+(e.clientX<x0?1:-1))}x0=null})}
 const wipe=$('#wipe');let busy=false;
-function openProject(i){if(busy)return;const show=()=>{if(!pf.open){pf.showModal();document.body.classList.add('locked')}};wipe.querySelector('b').textContent=books[i].t;
+function openProject(i){if(busy){setTimeout(()=>{if(pf.open||pfDepth>0)openProject(i)},750);return}if(pf.open&&i===curI)return;const show=()=>{if(!pf.open){pf.showModal();document.body.classList.add('locked');document.documentElement.style.overflow='hidden'}};wipe.querySelector('b').textContent=books[i].t;
  if(reduce){renderPf(i);show();pfin.classList.add('go');return}
  busy=true;pfin.classList.remove('go');
  if(!pf.open){renderPf(i);wipe.className='wipe on';show();setTimeout(()=>{wipe.className='wipe out';pfin.classList.add('go');busy=false},780);return}
@@ -1073,9 +1089,18 @@ function openProject(i){if(busy)return;const show=()=>{if(!pf.open){pf.showModal
 function onPfScroll(){const max=pf.scrollHeight-pf.clientHeight;$('#pfprog').style.setProperty('--p',(max>0?pf.scrollTop/max:0).toFixed(4));$('#pfpct').textContent=String(Math.round(max>0?pf.scrollTop/max*100:100)).padStart(3,'0')+'%';
  if(reduce)return;const vh=pf.clientHeight;$$('#pfin .figs .fig.in .frame').forEach(fr=>{const r=fr.getBoundingClientRect();const k=((r.top+r.height/2)-vh/2)/vh;fr.style.setProperty('--py',(k*-14).toFixed(1)+'px')})}
 pf.addEventListener('scroll',onPfScroll,{passive:true});
-pfin.addEventListener('click',e=>{const nb=e.target.closest('.nextp');if(nb){sfx.page();openProject(+nb.dataset.i)}});
-const closePf=()=>pf.close();$('#pfx').addEventListener('click',closePf);$('#pfhome').addEventListener('click',closePf);
-pf.addEventListener('close',()=>{document.body.classList.remove('locked');wipe.className='wipe';pfin.classList.remove('go')});
+/* history: every project is its own URL (#work/slug), so the browser / phone back button steps back through projects and then out to the site */
+const slugOf=b=>b.t.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_-]+/g,'-');
+let pfDepth=0,popping=false;
+function goProject(i){if(pf.open&&i===curI)return;pfDepth++;history.pushState({pf:i,d:pfDepth},'','#work/'+slugOf(books[i]));openProject(i)}
+function closeNav(){if(pfDepth>0)history.go(-pfDepth);else pf.close()}
+addEventListener('popstate',e=>{const s=e.state;if(s&&s.pf!=null&&books[s.pf]){pfDepth=s.d||1;openProject(s.pf)}else{pfDepth=0;if(pf.open){popping=true;pf.close();popping=false}}});
+pfin.addEventListener('click',e=>{const nb=e.target.closest('.nextp,.prevp');if(nb){sfx.page();goProject(+nb.dataset.i)}});
+$('#pfx').addEventListener('click',closeNav);$('#pfhome').addEventListener('click',closeNav);
+$('#pfprev').addEventListener('click',()=>{sfx.page();goProject((curI-1+books.length)%books.length)});
+$('#pfnext').addEventListener('click',()=>{sfx.page();goProject((curI+1)%books.length)});
+pf.addEventListener('close',()=>{document.body.classList.remove('locked');document.documentElement.style.overflow='';wipe.className='wipe';pfin.classList.remove('go');curI=-1;if(!popping&&pfDepth>0){const d=pfDepth;pfDepth=0;history.go(-d)}});
+if(deepSlug){const k=books.findIndex(b=>slugOf(b)===deepSlug);if(k>=0){const start=()=>goProject(k);if(document.body.classList.contains('locked')){const mo=new MutationObserver(()=>{if(!document.body.classList.contains('locked')){mo.disconnect();setTimeout(start,250)}});mo.observe(document.body,{attributes:true,attributeFilter:['class']});$('#skip')&&$('#skip').click()}else start()}}
 
 /* ---------- what I do (kept) ---------- */
 $('#sgrid').innerHTML=services.map((s,i)=>`<article class="sb"><div><span class="mono">${esc(s[2])}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div><span class="big" aria-hidden="true">0${i+1}</span></article>`).join('');
