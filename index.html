@@ -952,7 +952,7 @@ function tube(x,W,H,p,o={}){const [wall,glow]=tubeAt(p),M=Math.hypot(W,H),vx=W*(
  const a=Math.max(0,(p-.66)/.16),b=Math.max(0,(p-.84)/.16);
  if(a>0&&b<1){const r=M*.04+M*.2*Math.min(1,a);x.fillStyle=tRgb([150,206,60]);x.beginPath();x.arc(vx,vy,r,0,6.2832);x.fill()}
  if(b>0){const r=M*.24+M*.9*b*b*b;x.fillStyle=tRgb([86,16,66]);x.beginPath();x.arc(vx+(cx-vx)*b,vy+(cy-vy)*b,r,0,6.2832);x.fill()}}
-{const L=$('#loader'),cv=$('#kal'),x=cv.getContext('2d'),pct=$('#kpct'),big=$('#kbn');const D=reduce?0:5600;let W=0,H=0,done=false,t0=0;
+{const L=$('#loader'),cv=$('#kal'),x=cv.getContext('2d'),pct=$('#kpct'),big=$('#kbn');let seen=false;try{seen=!!localStorage.getItem('rj-seen');localStorage.setItem('rj-seen','1')}catch(e){}const slow=(navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency||8)<=4;const D=reduce?0:seen?900:slow?1800:2600;let W=0,H=0,done=false,t0=0;
  // the far end of the tube follows the pointer (or a finger), eased so the whole tube bends toward it
  let tx=0,ty=0,lx=0,ly=0;const aim=(cx,cy)=>{tx=Math.max(-.4,Math.min(.4,cx/W-.5));ty=Math.max(-.54,Math.min(.28,cy/H-.64))};
  L.addEventListener('pointermove',e=>aim(e.clientX,e.clientY),{passive:true});L.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)aim(t.clientX,t.clientY)},{passive:true});
@@ -1207,7 +1207,8 @@ if(fine){const cu=document.createElement('div');cu.id='cur';cu.setAttribute('ari
   mvx=mvy=0;
   for(let it=0;it<3;it++)for(let i=0;i<coins.length;i++){const p=coins[i];for(let j=i+1;j<coins.length;j++){const q=coins[j];const dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy;if(d2>=4*R*R||d2===0)continue;const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,o=(2*R-d)/2;p.x-=nx*o;p.y-=ny*o;q.x+=nx*o;q.y+=ny*o;const vn=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(vn<0){const jj=-(1.25)*vn/2;p.vx-=jj*nx;p.vy-=jj*ny;q.vx+=jj*nx;q.vy+=jj*ny;if(p.fresh&&Math.abs(vn)>4){sfx.coin();p.fresh=false}}}}
   for(const c of coins){if(c.y>H-R)c.y=H-R;if(c.x<R)c.x=R;if(c.x>W-R)c.x=W-R}};
- const draw=()=>{step();x.clearRect(0,0,W,H);
+ let pileVis=false;new IntersectionObserver(es=>{pileVis=es[0].isIntersecting},{rootMargin:'200px'}).observe(cv);
+  const draw=()=>{if(!pileVis||document.hidden){requestAnimationFrame(draw);return}step();x.clearRect(0,0,W,H);
   coins.forEach(c=>{x.save();x.translate(c.x,c.y);x.rotate(c.a);x.beginPath();x.arc(0,3,R,0,6.28);x.fillStyle='rgba(21,19,19,.25)';x.fill();if(imgs[c.k].complete)x.drawImage(imgs[c.k],-R,-R,2*R,2*R);x.restore()});requestAnimationFrame(draw)};draw();
  const showCount=()=>{$('#vcount').textContent=`${tally.up} smiley ${tally.up===1?'coin':'coins'} on the pile`};showCount();
  let voted=null;try{voted=localStorage.getItem('rj-vote')}catch(e){}
