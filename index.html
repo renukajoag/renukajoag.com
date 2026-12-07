@@ -1211,12 +1211,11 @@ if(fine){const cu=document.createElement('div');cu.id='cur';cu.setAttribute('ari
   const draw=()=>{if(!pileVis||document.hidden){requestAnimationFrame(draw);return}step();x.clearRect(0,0,W,H);
   coins.forEach(c=>{x.save();x.translate(c.x,c.y);x.rotate(c.a);x.beginPath();x.arc(0,3,R,0,6.28);x.fillStyle='rgba(21,19,19,.25)';x.fill();if(imgs[c.k].complete)x.drawImage(imgs[c.k],-R,-R,2*R,2*R);x.restore()});requestAnimationFrame(draw)};draw();
  const showCount=()=>{$('#vcount').textContent=`${tally.up} smiley ${tally.up===1?'coin':'coins'} on the pile`};showCount();
- let voted=null;try{voted=localStorage.getItem('rj-vote')}catch(e){}
- const lock=()=>{if(voted){$('#vup').disabled=true}};lock();
- const vote=async k=>{if(voted)return;voted=k;try{localStorage.setItem('rj-vote',k)}catch(e){}lock();tally[k]++;showCount();drop(k);sfx.coin();
+ 
+ let lastV=0;const vote=async k=>{const now=Date.now();if(now-lastV<250)return;lastV=now;tally[k]++;showCount();drop(k);sfx.coin();
   if(window.__db){try{await window.__db.collection('votes').add({v:k,t:Date.now()})}catch(e){}}};
  $('#vup').addEventListener('click',()=>vote('up'));
- window.__votesInit=db=>{let first=true;db.collection('votes').limit(1000).onSnapshot(s=>{const t={up:0,down:0};s.docs.forEach(d=>{const v=d.data().v;if(v==='up'||v==='down')t[v]++});const added=first?0:t.up-tally.up;tally={up:t.up,down:0};showCount();if(first){rebuild();first=false}else if(added>0&&!s.metadata.hasPendingWrites){}},()=>{})};}
+ window.__votesInit=db=>{let first=true;db.collection('votes').limit(1000).onSnapshot(s=>{const t={up:0,down:0};s.docs.forEach(d=>{const v=d.data().v;if(v==='up'||v==='down')t[v]++});const added=first?0:t.up-tally.up;tally={up:t.up,down:0};showCount();if(first){rebuild();first=false}else if(added>0&&!s.metadata.hasPendingWrites){for(let i=0;i<Math.min(added,20);i++)drop('up')}},()=>{})};}
 /* ---------- doodle wall ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let col='#000000',strokes=[],curS=null;
 const redraw=()=>{cx.fillStyle='#fffdf8';cx.fillRect(0,0,600,600);cx.lineCap='round';cx.lineJoin='round';strokes.forEach(s=>{cx.strokeStyle=s.c;cx.lineWidth=9;cx.beginPath();s.p.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})};redraw();
