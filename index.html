@@ -110,7 +110,7 @@ body.scrolled .fsnd{opacity:0;pointer-events:none}
 .tune .tp[hidden]{display:block;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;visibility:hidden}
 .tune .tp iframe{display:block;width:100%;height:80px;border:0}
 body.locked .tune{opacity:0;pointer-events:none}
-@media(max-width:600px){.tune{left:12px;bottom:12px;transition:opacity .3s}body:not(.scrolled) .tune{opacity:0;pointer-events:none}.tune .sndb{padding:5px;min-width:44px;min-height:44px;justify-content:center}.tune .sndb .mono{display:none}.tune .sndb .rec{width:32px;height:32px}
+@media(max-width:600px){.tune{left:12px;bottom:12px;transition:opacity .3s}body:not(.scrolled) .tune:not(.open){opacity:0;pointer-events:none}.tune .sndb{padding:5px;min-width:44px;min-height:44px;justify-content:center}.tune .sndb .mono{display:none}.tune .sndb .rec{width:32px;height:32px}
  .clinks a,footer a{display:inline-flex;align-items:center;min-height:44px}.pin,nav.top .brand{min-height:44px;display:inline-flex;align-items:center}}
 @media(max-width:760px){.links{display:none}}
 
@@ -132,6 +132,7 @@ body.locked .tune{opacity:0;pointer-events:none}
 .btn.p{background:var(--ink);color:var(--paper)}.btn.s{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media (hover:hover) and (pointer:fine){.btn.p:hover{background:var(--p-porcelain-200);color:var(--p-ink-900)}.btn.s:hover{background:var(--p-ink-800)}}
 .btn:active{transform:scale(.96)}
+button.btn{font-family:inherit;border:0;cursor:pointer}
 @media(max-width:700px){.htop{grid-template-columns:minmax(0,1fr) auto;padding-right:120px}.htop span:nth-child(2){display:none}}
 @media(max-width:600px){.htop{grid-template-columns:minmax(0,1fr);gap:4px;padding-right:130px;font-size:11px;line-height:1.3}.htop span:last-child{text-align:left}}
 .drag{position:absolute;right:0;bottom:-4px;color:var(--mut);pointer-events:none;transition:opacity .4s ease}
@@ -689,7 +690,7 @@ body{background:#f6f0e6}
 </nav>
 <button class="sndb fsnd" id="snd" aria-pressed="false"><span class="rec" aria-hidden="true"></span><span class="mono sndl">Sound off</span></button>
 <div class="tune" id="tune"><div class="tp" id="tunep" hidden></div><button class="sndb" id="tuneb" aria-expanded="false" aria-controls="tunep" aria-label="Here Comes the Sun, open music player"><span class="rec" aria-hidden="true"></span><span class="mono">&#9835; Here Comes the Sun</span></button></div>
-<script>(()=>{const b=document.getElementById('tuneb'),p=document.getElementById('tunep');b.addEventListener('click',()=>{if(!p.firstChild){const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/track/6dGnYIeXmHdcikdzNNDMm2?utm_source=generator&theme=0';f.title='Here Comes the Sun, The Beatles, on Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';p.appendChild(f)}const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o)})})()</script>
+<script>(()=>{const b=document.getElementById('tuneb'),p=document.getElementById('tunep'),t=document.getElementById('tune');const set=o=>{if(o&&!p.firstChild){const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/track/6dGnYIeXmHdcikdzNNDMm2?utm_source=generator&theme=0';f.title='Here Comes the Sun, The Beatles, on Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';p.appendChild(f)}p.hidden=!o;b.setAttribute('aria-expanded',o);t.classList.toggle('open',o)};b.addEventListener('click',()=>set(p.hidden));document.addEventListener('click',e=>{if(e.target.closest('#heroTune'))set(true)})})()</script>
 
 <main>
 <section id="home" data-k="home">
@@ -698,7 +699,7 @@ body{background:#f6f0e6}
   <h1 id="name" aria-label="Renuka Joag"></h1>
   <span class="drag mono" aria-hidden="true">hover the letters</span>
  </div>
- <div class="hfoot"><p>I design brand identities, editorial systems and campaigns, <em>rooted in cultural research.</em></p><div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn s" href="#contact">Get in touch</a></div></div>
+ <div class="hfoot"><p>I design brand identities, editorial systems and campaigns, <em>rooted in cultural research.</em></p><div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn s" href="#contact">Get in touch</a><button class="btn s" id="heroTune" type="button">&#9835; Play Here Comes the Sun</button></div></div>
 </section>
 
 <section id="reel" data-k="reel">
@@ -734,6 +735,7 @@ body{background:#f6f0e6}
    <h2 class="cut" data-t="About me"></h2>
    <p class="lede" style="color:var(--ink)">I'm a visual designer with a research-driven process. I work across brand identity, editorial design, social campaigns and motion, and build visual systems rooted in cultural storytelling for clients in heritage, travel, F&amp;B and education.</p>
    <ul class="tl">
+    <li><div><b>Graphic Designer</b><br><span>Enlight Hospitality</span></div><time class="mono">Jun 2026–now</time></li>
     <li><div><b>Research Design Assistant</b><br><span>Abhay Prabhavana Museum, Pune</span></div><time class="mono">Jan–Feb 2026</time></li>
     <li><div><b>Graphic Design Intern</b><br><span>Enlight Outdoors Pvt. Ltd, Pune</span></div><time class="mono">Jun–Sep 2025</time></li>
     <li><div><b>Content Writer</b><br><span>Whitescape, MIT ADT</span></div><time class="mono">Dec 2024–now</time></li>
@@ -1000,10 +1002,11 @@ const ctx=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()
 const noise=(dur,f,q,vol)=>{if(!on)return;const a=ctx(),s=a.createBufferSource(),b=a.createBuffer(1,Math.max(1,a.sampleRate*dur|0),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);s.buffer=b;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const g=a.createGain();g.gain.value=vol;s.connect(bp).connect(g).connect(master);s.start()};
 const tone=(f,t0,dur,vol,type,dest)=>{const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(dest||master);o.start(t0);o.stop(t0+dur+.05)};
 const sfx={thock(){if(!on)return;const a=ctx();tone(140,a.currentTime,.08,.35,'square');noise(.03,2500,1,.5)},coin(){if(!on)return;const t=ctx().currentTime;tone(1320,t,.25,.08);tone(1980,t+.05,.3,.06)},page(){noise(.2,2400,.8,.5)},slide(){noise(.1,900,1.2,.3)},snip(){noise(.07,5200,3,.35)},stretch(){if(!on)return;const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(220,a.currentTime);o.frequency.exponentialRampToValueAtTime(520,a.currentTime+.25);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.3);o.connect(g).connect(master);o.start();o.stop(a.currentTime+.32)},jingle(){if(!on)return;const t=ctx().currentTime;for(let i=0;i<5;i++)tone(2400+Math.random()*3600,t+i*.035,.5,.06)},pin(){if(!on)return;tone(180,ctx().currentTime,.12,.3,'square');noise(.06,1800,1,.4)},scratch(v){noise(.05,3800,2,Math.min(.25,v*.02))}};
-const prog=[[50,54,57,62,66],[55,59,62,67,71],[57,61,64,69,73],[50,54,57,62,66]],mtof=m=>440*2**((m-69)/12);
-const startM=()=>{const a=ctx();mg=a.createGain();mg.gain.value=0;mg.connect(master);mg.gain.linearRampToValueAtTime(.3,a.currentTime+1.5);const dl=a.createDelay();dl.delayTime.value=.33;const fb=a.createGain();fb.gain.value=.28;mg.connect(dl).connect(fb).connect(dl);dl.connect(master);let nx=a.currentTime+.1,st=0;const beat=60/92/2;const pat=[0,2,4,3,1,3,2,4];loopT=setInterval(()=>{while(nx<a.currentTime+.4){const ch=prog[Math.floor(st/8)%4];tone(mtof(ch[pat[st%8]]),nx,1.1,.12,'triangle',mg);if(st%8===0)tone(mtof(ch[0]-12),nx,2.2,.16,'triangle',mg);nx+=beat;st++}},120)};
+const prog=[[60,64,67,71,74],[65,69,72,76,79],[57,60,64,67,71],[62,66,69,74,78]],mtof=m=>440*2**((m-69)/12);
+const bell=(f,t0,dur,vol,dest)=>{tone(f,t0,dur,vol,'sine',dest);tone(f*2,t0,dur*.55,vol*.3,'sine',dest);tone(f*3.01,t0,dur*.3,vol*.12,'sine',dest)};
+const startM=()=>{const a=ctx();mg=a.createGain();mg.gain.value=0;mg.connect(master);mg.gain.linearRampToValueAtTime(.32,a.currentTime+2);const dl=a.createDelay();dl.delayTime.value=.42;const fb=a.createGain();fb.gain.value=.38;mg.connect(dl).connect(fb).connect(dl);dl.connect(master);let nx=a.currentTime+.1,st=0;const beat=60/76/2;const pat=[0,2,4,3,1,3,4,2];loopT=setInterval(()=>{while(nx<a.currentTime+.4){const ch=prog[Math.floor(st/8)%4];bell(mtof(ch[pat[st%8]]+12),nx,1.6,.09,mg);if(st%8===0){ch.slice(0,3).forEach(m=>tone(mtof(m-12),nx,4,.05,'triangle',mg))}if(Math.random()<.18)bell(mtof(ch[Math.random()*5|0]+24),nx+beat/2,1.2,.035,mg);nx+=beat;st++}},120)};
 const stopM=()=>{clearInterval(loopT);if(mg){const g=mg;g.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>g.disconnect(),800)}mg=null};
-$$('.sndb').forEach(b=>b.addEventListener('click',async()=>{try{ctx();await ac.resume()}catch(e){return}on=!on;$$('.sndb').forEach(x=>x.setAttribute('aria-pressed',on));$$('.sndl').forEach(l=>l.textContent=on?'Sound on':'Sound off');on?startM():stopM()}));
+$$('.sndb:not(#tuneb)').forEach(b=>b.addEventListener('click',async()=>{try{ctx();await ac.resume()}catch(e){return}on=!on;$$('.sndb:not(#tuneb)').forEach(x=>x.setAttribute('aria-pressed',on));$$('.sndl').forEach(l=>l.textContent=on?'Sound on':'Sound off');on?startM():stopM()}));
 
 /* ---------- selected work: block grid ---------- */
 const imgDim={'mov':'1350 × 844 px','poster':'738 × 922 px'};
