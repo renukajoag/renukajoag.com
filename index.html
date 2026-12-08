@@ -697,6 +697,10 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
 .chead a{padding-block:8px;-webkit-tap-highlight-color:transparent}
 #cvdlg::backdrop{background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(4px)}
 #cvdlg .x{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kind{display:inline-block;font-style:normal;font-size:.92em;letter-spacing:.06em;padding:2px 7px;margin-right:8px;border:1px solid currentColor;border-radius:99px;line-height:1.2}
+.kind.live{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kind.live::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--pink);margin-right:.4em;vertical-align:.05em}
+.blk .top .yr,.pfhead .no>span:last-child{display:inline-flex;align-items:center;white-space:nowrap}
 </style>
 </head>
 <body class="locked">
@@ -736,7 +740,7 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
  <div class="wrap">
   <h2 class="cut" data-t="Selected work"></h2>
   <div class="wgrid" id="wgrid"></div>
-  <div class="wcap mono"><span>07 projects · more on Behance</span><span>2023 – 2026</span></div>
+  <div class="wcap mono"><span>07 projects · 2 live, 5 from college · more on Behance</span><span>2023 – 2026</span></div>
  </div>
 </section>
 
@@ -841,8 +845,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 const mov=Array.from({length:12},(_,i)=>`mov-${String(i+1).padStart(2,'0')}.jpg`);
 const books=[
- {t:'Movara',icons:['clap','camera','bulb'],role:'Brand identity & guidelines',tools:'Illustrator, InDesign',year:'2026',c:'#000000',x:'#cdf564',h:'97%',sub:'Brand identity and guidelines for Movara Pictures, a story-first visual storytelling studio. One unbroken line of thought becomes the mark; Paper, Ink and Lamplight become the palette.',tags:['Live client project','Identity','Guidelines']},
- {t:'TRP × Chill',icons:['note','speaker','sparkle'],role:'Freelance designer',tools:'Photoshop, Illustrator',year:'2025',c:'#f037a5',x:'#000000',h:'84%',sub:'Freelance event posters for The Rooftop Project and Chill Skill Events in Pune. Loud colour and grain that stop the scroll and still carry the line-up.',tags:['Freelance','Campaign','Instagram']},
+ {t:'Movara',live:1,icons:['clap','camera','bulb'],role:'Brand identity & guidelines',tools:'Illustrator, InDesign',year:'2026',c:'#000000',x:'#cdf564',h:'97%',sub:'Brand identity and guidelines for Movara Pictures, a story-first visual storytelling studio. One unbroken line of thought becomes the mark; Paper, Ink and Lamplight become the palette.',tags:['Live client project','Identity','Guidelines']},
+ {t:'TRP × Chill',live:1,icons:['note','speaker','sparkle'],role:'Freelance designer',tools:'Photoshop, Illustrator',year:'2025',c:'#f037a5',x:'#000000',h:'84%',sub:'Freelance event posters for The Rooftop Project and Chill Skill Events in Pune. Loud colour and grain that stop the scroll and still carry the line-up.',tags:['Freelance','Campaign','Instagram']},
  {t:'Crochet Lookbook',icons:['yarn','hook','camera'],role:'Maker, photographer, model, editor',tools:'Illustrator, Photoshop',year:'2025',c:'#cdf564',x:'#000000',h:'93%',sub:'I have been crocheting for three years, and this lookbook brings it all together: my crochet, photography, modelling and editing in one project. Flip through the whole book below.',tags:['Personal','Fashion design','Graphic design'],link:'gallery/236913297/My-Crochet-Lookbook',embed:{kind:'flipbook',src:'https://heyzine.com/flip-book/1d0169faae.html',label:'The lookbook'}},
  {t:'Questions without Answers',icons:['question','book','eye'],role:'Writer, researcher & book designer',tools:'InDesign, Photoshop, Illustrator, Figma',year:'2026',c:'#ffffff',x:'#000000',h:'100%',sub:'A book of the questions I have carried my whole life, and the four months of work spent decoding them. Publication design, research and mixed media around mental health and philosophy.',tags:['Book design','Publication design','Research','Mental health','Philosophy'],link:'gallery/258144385/Questions-without-Answers'},
  {t:'Mochi',icons:['mochi','heart','pencil'],role:'Illustrator & book designer',tools:'Illustrator, Procreate',year:'2025',c:'#f037a5',x:'#000000',h:'86%',sub:'Mochi is a mental health journal with a character who keeps you company on the hard pages. Illustration, character design and book design, with the full journal to flip through below.',tags:['Character design','Illustration','Book design'],link:'gallery/237100855/Mochi-Mental-Health-Journal',embed:{kind:'flipbook',src:'https://heyzine.com/flip-book/3f72ddd625.html',label:'The journal'}},
@@ -1048,9 +1052,10 @@ function artefacts(b,i,n){const ic=b.icons||['star','heart','sparkle'];return Ar
 // the work as a field of flat colour blocks: they drift and reshape on their own,
 // and the block you point at takes the room. Each block: number, name, type.
 const BLK=[['#ff3d24','#141414','#ffd21f'],['#2457ff','#ffffff','#ec1e8c'],['#9be14b','#141414','#38c6ff'],['#7a2ff5','#ffffff','#ff7a1a'],['#ffd21f','#141414','#ec1e8c'],['#16a6a0','#141414','#9be14b'],['#ec1e8c','#141414','#ff7a1a'],['#ff7a1a','#141414','#7a2ff5']];
+const kindOf=b=>b.live?'Live project':'College project',kindTag=b=>`<i class="kind${b.live?' live':''}">${b.live?'Live':'College'}</i>`;
 const typeOf=b=>b.tags.filter(t=>!/^(Live client project|Freelance|Personal|Instagram|20\d\d)$/.test(t)).slice(0,2).join(' · ');
 function buildGrid(){const per=Math.ceil(books.length/2);const rows=[books.slice(0,per),books.slice(per)];
- $('#wgrid').innerHTML=`<div class="field">${rows.map((r,ri)=>`<div class="frow" style="--rg:1">${r.map((b,k)=>{const i=ri*per+k,[bg,fg,edge]=BLK[i%BLK.length];return `<button class="blk" data-i="${i}" style="--bg:${bg};--fg:${fg};--edge:${edge};--i:${k+ri*2}" aria-label="Open ${esc(b.t)}, ${esc(typeOf(b))}"><span class="top mono"><span>N°${String(i+1).padStart(3,'0')}</span><span class="yr">${b.year}</span></span>${pxi((b.icons||['star'])[0])}<span class="lab"><b class="nm">${words(b.t)}</b><span class="ty">${esc(typeOf(b))}</span><span class="go mono">open project →</span></span></button>`}).join('')}</div>`).join('')}</div>`;
+ $('#wgrid').innerHTML=`<div class="field">${rows.map((r,ri)=>`<div class="frow" style="--rg:1">${r.map((b,k)=>{const i=ri*per+k,[bg,fg,edge]=BLK[i%BLK.length];return `<button class="blk" data-i="${i}" style="--bg:${bg};--fg:${fg};--edge:${edge};--i:${k+ri*2}" aria-label="Open ${esc(b.t)}, ${kindOf(b)}, ${esc(typeOf(b))}"><span class="top mono"><span>N°${String(i+1).padStart(3,'0')}</span><span class="yr">${kindTag(b)}${b.year}</span></span>${pxi((b.icons||['star'])[0])}<span class="lab"><b class="nm">${words(b.t)}</b><span class="ty">${esc(typeOf(b))}</span><span class="go mono">open project →</span></span></button>`}).join('')}</div>`).join('')}</div>`;
  const field=$('#wgrid .field'),rowsEl=$$('#wgrid .frow'),blks=$$('#wgrid .blk');
  new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){field.classList.add('in');o.disconnect()}}),{rootMargin:'0px 0px -15% 0px'}).observe(field);
  let hot=null,vis=false;const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1077,7 +1082,7 @@ function renderPf(i){curI=i;const b=books[i],n=books.length,N=k=>String(k+1).pad
   return `<div class="fset w-${r.w} al-${r.al}${band?' band':''}${r.items.length>1?' multi':''}" style="--sum:${sum.toFixed(4)}">${r.items.map(m=>item(m,Math.round(100*RW[r.w]*arOf(m)/sum),lazy)).join('')}</div>`}).join('');
  const spec=[['Role',b.role],...b.spec,['Tools',b.tools],['Year',b.year]];
  const later=`<p class="later">The images for this project are on their way to the site.${b.link?` <a href="https://www.behance.net/${b.link}" target="_blank" rel="noopener">See it on Behance meanwhile ↗</a>`:''}</p>`;
- pfin.innerHTML=`<header class="pfhead"><div class="no mono"><span>N°${N(i)}</span><span>${esc(typeOf(b))}</span><span>${b.year}</span></div><h3>${words(b.t)}</h3>
+ pfin.innerHTML=`<header class="pfhead"><div class="no mono"><span>N°${N(i)}</span><span>${esc(typeOf(b))}</span><span>${kindTag(b)}${b.year}</span></div><h3>${words(b.t)}</h3>
   <div class="figs hero">${b.hero.length?rows(b.hero,false):`<div class="fset w-mid al-c"><figure class="fig"><div class="frame"><div class="cover" style="--c:${b.c};--t:${b.x}"><span class="mono">${esc(b.tags.join(' · '))}</span><b>${esc(b.t)}</b><span class="mono">Renuka Joag</span></div></div></figure></div>`}</div></header>
   <section class="pfintro"><div class="txt">${b.intro.map(t=>`<p>${esc(t)}</p>`).join('')}</div><aside><dl class="spec">${spec.map((r,k)=>`<div style="--k:${k}"><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl><a class="bh" href="https://www.behance.net/${b.link||'renukajoag1'}" target="_blank" rel="noopener">${b.link?'View on Behance':'More on my Behance'}<span class="arr" aria-hidden="true">↗</span></a></aside></section>
   ${b.secs.map(sc=>`<section class="pfsec"><h4>${esc(sc.h)}</h4><div class="figs">${rows(sc.rows,true)}</div></section>`).join('')}${b.hero.length?'':later}
