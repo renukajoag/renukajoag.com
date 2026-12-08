@@ -701,6 +701,20 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
 .kind.live{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .kind.live::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--pink);margin-right:.4em;vertical-align:.05em}
 .blk .top .yr,.pfhead .no>span:last-child{display:inline-flex;align-items:center;white-space:nowrap}
+/* doodle wall: a fixed window onto the wall, the whole wall opens on tap */
+.bwrap{position:relative;height:var(--bh,560px);border-radius:18px;overflow:hidden}
+.bwrap .board{height:100%;min-height:0;overflow:hidden}
+.bwrap.more .board{cursor:zoom-in}
+.bwrap.more::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:150px;border-radius:0 0 16px 16px;background:linear-gradient(to bottom,transparent,var(--paper) 78%);pointer-events:none}
+.bmore{display:none;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;margin:0;background:var(--paper);white-space:nowrap}
+.bwrap.more .bmore{display:inline-flex}
+.bmore:active{transform:translateX(-50%) scale(.96)}
+#walldlg::backdrop{background:color-mix(in srgb,var(--paper) 97%,transparent);backdrop-filter:blur(4px)}
+#walldlg .fbwrap{grid-template-rows:auto 1fr}
+#walldlg .x{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.wallscroll{overflow:auto;min-height:0;margin-top:16px;padding-bottom:40px;overscroll-behavior:contain}
+.wallscroll .board{max-width:1280px;margin:0 auto}
+@media(max-width:760px){.bwrap{--bh:440px}.wallscroll .board{padding:16px 14px;gap:16px 14px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}}
 </style>
 </head>
 <body class="locked">
@@ -740,7 +754,7 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
  <div class="wrap">
   <h2 class="cut" data-t="Selected work"></h2>
   <div class="wgrid" id="wgrid"></div>
-  <div class="wcap mono"><span>07 projects · 2 live, 5 from college · more on Behance</span><span>2023 – 2026</span></div>
+  <div class="wcap mono"><span>07 projects · 2 live, 5 personal · more on Behance</span><span>2023 – 2026</span></div>
  </div>
 </section>
 
@@ -793,7 +807,7 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
     <button class="pin" id="pin">Pin it to the wall</button>
     <div class="dst" id="dst" role="status"></div>
    </div>
-   <div class="board" id="board"><div class="empty">The wall is empty. Be the first to pin something.</div></div>
+   <div class="bwrap" id="bwrap"><div class="board" id="board"><div class="empty">The wall is empty. Be the first to pin something.</div></div><button class="bh bmore" id="bmore" type="button">See the whole wall<span class="arr" aria-hidden="true">↗</span></button></div>
   </div>
  </div>
 </section>
@@ -827,6 +841,7 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
 <button class="hire" id="hire" aria-label="Open to roles. See my résumé"></button>
 <div class="sunup" aria-hidden="true" id="sunup"></div>
 <dialog id="cvdlg" aria-label="Résumé"><div class="fbwrap"><div class="fbhead"><div><h3>Résumé</h3><p>Visual designer &amp; researcher. Here are both pages; email me for a PDF copy.</p><a class="bh" href="mailto:i.renukajoag@gmail.com">Email me for the PDF<span class="arr" aria-hidden="true">→</span></a></div><button class="x" id="cvx" aria-label="Close">✕</button></div><div class="cvpages"><img src="cv-1.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="Résumé page 1"><img src="cv-2.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="Résumé page 2"></div></div></dialog>
+<dialog id="walldlg" aria-label="The doodle wall"><div class="fbwrap"><div class="fbhead"><div><h3>The wall</h3><p id="wallsub">Every doodle and note people have pinned, newest first.</p></div><button class="x" id="wallx" aria-label="Close">✕</button></div><div class="wallscroll"><div class="board" id="wallfull"></div></div></div></dialog>
 <dialog id="pf" aria-label="Project">
  <div class="wipe" id="wipe" aria-hidden="true"><b></b></div><div class="pfprog" id="pfprog" aria-hidden="true"></div>
  <div class="pfbar mono"><button class="brand" id="pfhome" aria-label="Close project, back to the site">RJ</button><div class="pfr"><button id="pfprev" aria-label="Previous project">‹ Prev</button><button id="pfnext" aria-label="Next project">Next ›</button><button id="pfx">← Back<span class="dk"> to index</span></button></div></div>
@@ -1052,7 +1067,7 @@ function artefacts(b,i,n){const ic=b.icons||['star','heart','sparkle'];return Ar
 // the work as a field of flat colour blocks: they drift and reshape on their own,
 // and the block you point at takes the room. Each block: number, name, type.
 const BLK=[['#ff3d24','#141414','#ffd21f'],['#2457ff','#ffffff','#ec1e8c'],['#9be14b','#141414','#38c6ff'],['#7a2ff5','#ffffff','#ff7a1a'],['#ffd21f','#141414','#ec1e8c'],['#16a6a0','#141414','#9be14b'],['#ec1e8c','#141414','#ff7a1a'],['#ff7a1a','#141414','#7a2ff5']];
-const kindOf=b=>b.live?'Live project':'College project',kindTag=b=>`<i class="kind${b.live?' live':''}">${b.live?'Live':'College'}</i>`;
+const kindOf=b=>b.live?'Live project':'Personal project',kindTag=b=>`<i class="kind${b.live?' live':''}">${b.live?'Live':'Personal'}</i>`;
 const typeOf=b=>b.tags.filter(t=>!/^(Live client project|Freelance|Personal|Instagram|20\d\d)$/.test(t)).slice(0,2).join(' · ');
 function buildGrid(){const per=Math.ceil(books.length/2);const rows=[books.slice(0,per),books.slice(per)];
  $('#wgrid').innerHTML=`<div class="field">${rows.map((r,ri)=>`<div class="frow" style="--rg:1">${r.map((b,k)=>{const i=ri*per+k,[bg,fg,edge]=BLK[i%BLK.length];return `<button class="blk" data-i="${i}" style="--bg:${bg};--fg:${fg};--edge:${edge};--i:${k+ri*2}" aria-label="Open ${esc(b.t)}, ${kindOf(b)}, ${esc(typeOf(b))}"><span class="top mono"><span>N°${String(i+1).padStart(3,'0')}</span><span class="yr">${kindTag(b)}${b.year}</span></span>${pxi((b.icons||['star'])[0])}<span class="lab"><b class="nm">${words(b.t)}</b><span class="ty">${esc(typeOf(b))}</span><span class="go mono">open project →</span></span></button>`}).join('')}</div>`).join('')}</div>`;
@@ -1210,14 +1225,15 @@ if(fine){const cu=document.createElement('div');cu.id='cur';cu.setAttribute('ari
 
 /* ---------- coin vote ---------- */
 {$('#vup').innerHTML=pix('smile','#151313');
- const cv=$('#pilecv'),x=cv.getContext('2d');let W=0,H=0,R=26,coins=[];
+ const cv=$('#pilecv'),x=cv.getContext('2d');let W=0,H=0,R=26,coins=[],gone=[];
  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);R=W<500?18:26};size();new ResizeObserver(()=>{size();coins.forEach(c=>{c.x=Math.min(Math.max(c.x,R),W-R)})}).observe(cv);
  let tally={up:0,down:0};const imgs={};
  ['up'].forEach(k=>{const im=new Image();const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges"><circle cx="4" cy="4" r="4" fill="#f037a5"/>${PX.smile.map((r,y)=>[...r].map((c,xx)=>c==='X'?`<rect x="${xx}" y="${y}" width="1" height="1" fill="#151313"/>`:'').join('')).join('')}</svg>`;im.src='data:image/svg+xml,'+encodeURIComponent(svg);imgs[k]=im});
  const TOP=140;// canvas extends this far above the floor line's box
- const drop=(k,instant)=>{const c={k,x:R+Math.random()*(W-2*R),y:instant?H-R:TOP-R*2,vx:(Math.random()-.5)*2,vy:0,a:Math.random()*6.28,fresh:!instant};if(instant)c.y=restY(c);coins.push(c)};
+ const cap=()=>Math.max(12,Math.floor((W-R)/(2*R))*3);
+ const drop=(k,instant)=>{while(coins.length>=cap()){const o=coins.shift();if(o){o.out=1;gone.push(o)}}const c={k,x:R+Math.random()*(W-2*R),y:instant?H-R:TOP-R*2,vx:(Math.random()-.5)*2,vy:0,a:Math.random()*6.28,fresh:!instant};if(instant)c.y=restY(c);coins.push(c)};
  const restY=c=>{let y=H-R;coins.forEach(s=>{const dx=s.x-c.x;if(s!==c&&Math.abs(dx)<2*R){const top=s.y-Math.sqrt(4*R*R-dx*dx);if(top<y)y=top}});return Math.max(TOP*.3,y)};
- const rebuild=()=>{coins=[];const n=Math.min(140,tally.up);const ks=Array.from({length:n},()=>'up');
+ const rebuild=()=>{coins=[];const n=Math.min(cap(),tally.up);const ks=Array.from({length:n},()=>'up');
   // pack them in staggered rows on the floor, a little jumbled, then let physics settle them
   const per=Math.max(1,Math.floor((W-R)/(2*R)));ks.forEach((k,i)=>{const r=Math.floor(i/per),q=i%per;coins.push({k,x:Math.min(W-R,R+q*2*R+(r%2?R:0)+(Math.random()-.5)*4),y:H-R-r*R*1.75,vx:0,vy:0,a:Math.random()*6.28,fresh:false})})};
  // shaking: anything that moves the screen kicks the coins
@@ -1241,13 +1257,17 @@ if(fine){const cu=document.createElement('div');cu.id='cur';cu.setAttribute('ari
   for(const c of coins){if(c.y>H-R)c.y=H-R;if(c.x<R)c.x=R;if(c.x>W-R)c.x=W-R}};
  let pileVis=false;new IntersectionObserver(es=>{pileVis=es[0].isIntersecting},{rootMargin:'200px'}).observe(cv);
   const draw=()=>{if(!pileVis||document.hidden){requestAnimationFrame(draw);return}step();x.clearRect(0,0,W,H);
+  gone=gone.filter(c=>(c.out-=.05)>0);gone.forEach(c=>{x.save();x.globalAlpha=c.out;x.translate(c.x,c.y-(1-c.out)*20);x.scale(c.out,c.out);if(imgs[c.k].complete)x.drawImage(imgs[c.k],-R,-R,2*R,2*R);x.restore()});
   coins.forEach(c=>{x.save();x.translate(c.x,c.y);x.rotate(c.a);x.beginPath();x.arc(0,3,R,0,6.28);x.fillStyle='rgba(21,19,19,.25)';x.fill();if(imgs[c.k].complete)x.drawImage(imgs[c.k],-R,-R,2*R,2*R);x.restore()});requestAnimationFrame(draw)};draw();
- const showCount=()=>{$('#vcount').textContent=`${tally.up} smiley ${tally.up===1?'coin':'coins'} on the pile`};showCount();
+ const showCount=()=>{const c=coins.length&&tally.up>coins.length;$('#vcount').textContent=`${tally.up.toLocaleString('en-IN')} smiley ${tally.up===1?'coin':'coins'} dropped so far`+(c?' · the pile keeps the newest':'')};showCount();
  
- let lastV=0;const vote=async k=>{const now=Date.now();if(now-lastV<250)return;lastV=now;tally[k]++;showCount();drop(k);sfx.coin();
+ let lastV=0;const vote=async k=>{const now=Date.now();if(now-lastV<250)return;lastV=now;tally[k]++;drop(k);showCount();sfx.coin();
   if(window.__db){try{await window.__db.collection('votes').add({v:k,t:Date.now()})}catch(e){}}};
  $('#vup').addEventListener('click',()=>vote('up'));
- window.__votesInit=db=>{let first=true;db.collection('votes').limit(1000).onSnapshot(s=>{const t={up:0,down:0};s.docs.forEach(d=>{const v=d.data().v;if(v==='up'||v==='down')t[v]++});const added=first?0:t.up-tally.up;tally={up:t.up,down:0};showCount();if(first){rebuild();first=false}else if(added>0&&!s.metadata.hasPendingWrites){for(let i=0;i<Math.min(added,20);i++)drop('up')}},()=>{})};}
+ const countV=async()=>{try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents:runAggregationQuery?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'votes'}]},aggregations:[{alias:'n',count:{}}]}})});const j=await r.json();const v=+(j&&j[0]&&j[0].result&&j[0].result.aggregateFields&&j[0].result.aggregateFields.n.integerValue);return isFinite(v)?v:null}catch(e){return null}};
+ window.__votesInit=async db=>{const n0=await countV();if(n0!=null){tally={up:n0,down:0};rebuild();showCount()}
+  let first=true;db.collection('votes').orderBy('t','desc').limit(5).onSnapshot(s=>{if(first){first=false;if(n0==null){tally={up:s.size,down:0};rebuild();showCount()}return}
+   let added=0;s.docChanges().forEach(ch=>{if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites)added++});if(added>0){tally.up+=added;for(let i=0;i<Math.min(added,20);i++)drop('up');showCount()}},()=>{})};}
 /* ---------- doodle wall ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let col='#000000',strokes=[],curS=null;
 const redraw=()=>{cx.fillStyle='#fffdf8';cx.fillRect(0,0,600,600);cx.lineCap='round';cx.lineJoin='round';strokes.forEach(s=>{cx.strokeStyle=s.c;cx.lineWidth=9;cx.beginPath();s.p.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})};redraw();
@@ -1259,8 +1279,14 @@ $('#tools').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)r
 $('#undo').addEventListener('click',()=>{strokes.pop();redraw()});$('#clr').addEventListener('click',()=>{strokes=[];redraw()});
 const board=$('#board'),dst=$('#dst');let db=null,owner=false,local=[];
 const noteHTML=(n,id)=>{const ok=typeof n.img==='string'&&n.img.startsWith('data:image/');return `<figure class="note ${n.hidden?'hidden':''}" style="--r:${(+n.rot||0).toFixed(1)}deg">${ok?`<img src="${esc(n.img)}" alt="A visitor's doodle" width="400" height="400" loading="lazy" decoding="async">`:''}${n.text?`<p>${esc(n.text)}</p>`:''}<small>${esc(n.name||'a visitor')}</small>${owner&&id?`<button class="hide" data-id="${esc(id)}" data-h="${n.hidden?1:0}">${n.hidden?'Show':'Hide'}</button>`:''}</figure>`};
-const render=list=>{const v=list.filter(x=>owner||!x.n.hidden);board.innerHTML=v.length?v.map(x=>noteHTML(x.n,x.id)).join(''):'<div class="empty">The wall is empty. Be the first to pin something.</div>'};
-board.addEventListener('click',async e=>{const b=e.target.closest('.hide');if(!b||!db)return;b.disabled=true;try{await db.doc('doodles/'+b.dataset.id).update({hidden:b.dataset.h!=='1'})}catch(err){dst.textContent='Could not change that note.'}});
+const bwrap=$('#bwrap'),wallfull=$('#wallfull'),walldlg=$('#walldlg');let wallN=0;
+const fitWall=()=>{const more=wallN>0&&board.scrollHeight>board.clientHeight+4;bwrap.classList.toggle('more',more);$('#bmore').firstChild.textContent=`See the whole wall (${wallN})`};
+new ResizeObserver(fitWall).observe(board);
+const render=list=>{const v=list.filter(x=>owner||!x.n.hidden);wallN=v.length;const h=v.length?v.map(x=>noteHTML(x.n,x.id)).join(''):'<div class="empty">The wall is empty. Be the first to pin something.</div>';board.innerHTML=h;wallfull.innerHTML=h;requestAnimationFrame(fitWall)};
+const openWall=()=>{if(!bwrap.classList.contains('more'))return;sfx.thock();walldlg.showModal();walldlg.querySelector('.wallscroll').scrollTop=0};
+bwrap.addEventListener('click',e=>{if(e.target.closest('.hide'))return;openWall()});
+$('#wallx').addEventListener('click',()=>walldlg.close());walldlg.addEventListener('click',e=>{if(e.target===walldlg)walldlg.close()});
+const hideH=async e=>{const b=e.target.closest('.hide');if(!b||!db)return;b.disabled=true;try{await db.doc('doodles/'+b.dataset.id).update({hidden:b.dataset.h!=='1'})}catch(err){dst.textContent='Could not change that note.'}};board.addEventListener('click',hideH);wallfull.addEventListener('click',hideH);
 const exportImg=()=>{const c=document.createElement('canvas');c.width=c.height=260;c.getContext('2d').drawImage(cv,0,0,260,260);let u=c.toDataURL('image/webp',.72);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.75);return u};
 $('#pin').addEventListener('click',async()=>{const text=$('#ntext').value.trim(),name=$('#nname').value.trim();if(!strokes.length&&!text){dst.textContent='Draw or write something first.';return}
  const n={img:strokes.length?exportImg():'',text,name,rot:Math.round((Math.random()*8-4)*10)/10,t:Date.now(),hidden:false};const btn=$('#pin');btn.disabled=true;sfx.pin();
