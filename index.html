@@ -734,7 +734,7 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
 
 <main>
 <section id="home" data-k="home">
- <div class="htop mono"><span>Visual designer &amp; researcher</span><span id="clock">Pune, India</span><span><i class="dot" aria-hidden="true"></i>Open to roles, 2026</span></div>
+ <div class="htop mono"><span>Visual designer &amp; researcher</span><span id="clock">Pune, India</span><span>Brand, editorial &amp; motion</span></div>
  <div class="namebox" id="namebox">
   <h1 id="name" aria-label="Renuka Joag"></h1>
   <span class="drag mono" aria-hidden="true">hover the letters</span>
@@ -815,11 +815,11 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
 <section id="contact" data-k="contact">
  <div class="wrap">
   <h2 class="cut" data-t="Say hello" style="justify-content:center"></h2>
-  <p class="chead">Looking for design roles and the occasional brave commission. Write to me at <a href="mailto:i.renukajoag@gmail.com">i.renukajoag@gmail.com</a></p>
+  <p class="chead">Always up for a design chat or the occasional brave commission. Write to me at <a href="mailto:i.renukajoag@gmail.com">i.renukajoag@gmail.com</a></p>
   <div class="cpanel">
    <div class="ccols">
     <div><span class="mono">© Renuka Joag 2026</span><p>Visual designer &amp; researcher in Pune, India. Brand identities, editorial systems and campaigns, rooted in cultural research.</p></div>
-    <div><span class="mono">Currently</span><p>Open to roles, 2026. Usually replies within a day or two.</p></div>
+    <div><span class="mono">Currently</span><p>Graphic Designer at Enlight Hospitality. Usually replies within a day or two.</p></div>
     <div><span class="mono">Find me</span><ul class="clinks"><li><a href="mailto:i.renukajoag@gmail.com">Email</a></li><li><a href="tel:+919511698806">+91 95116 98806</a></li><li><a href="https://www.behance.net/renukajoag1" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.linkedin.com/in/renuka-joag-2a233923b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#" id="ccv">Résumé</a></li><li><a href="https://www.instagram.com/rainn.allday/" target="_blank" rel="noopener">Instagram · makeup</a></li></ul></div>
    </div>
    <div class="bigname" id="bigname" role="img" aria-label="Renuka Joag"></div>
@@ -838,7 +838,7 @@ nav.top .brand{min-width:44px;min-height:44px;display:inline-flex;align-items:ce
 </main>
 <footer class="mono"><span>© 2026 Renuka Joag</span><span>Now playing in my head: <a href="https://open.spotify.com/search/here%20comes%20the%20sun%20beatles" target="_blank" rel="noopener">Here Comes the Sun ↗</a></span><a href="#home">Back to top ↑</a></footer>
 
-<button class="hire" id="hire" aria-label="Open to roles. See my résumé"></button>
+<button class="hire" id="hire" aria-label="See my résumé"></button>
 <div class="sunup" aria-hidden="true" id="sunup"></div>
 <dialog id="cvdlg" aria-label="Résumé"><div class="fbwrap"><div class="fbhead"><div><h3>Résumé</h3><p>Visual designer &amp; researcher. Here are both pages; email me for a PDF copy.</p><a class="bh" href="mailto:i.renukajoag@gmail.com">Email me for the PDF<span class="arr" aria-hidden="true">→</span></a></div><button class="x" id="cvx" aria-label="Close">✕</button></div><div class="cvpages"><img src="cv-1.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="Résumé page 1"><img src="cv-2.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="Résumé page 2"></div></div></dialog>
 <dialog id="walldlg" aria-label="The doodle wall"><div class="fbwrap"><div class="fbhead"><div><h3>The wall</h3><p id="wallsub">Every doodle and note people have pinned, newest first.</p></div><button class="x" id="wallx" aria-label="Close">✕</button></div><div class="wallscroll"><div class="board" id="wallfull"></div></div></div></dialog>
@@ -1196,7 +1196,7 @@ $('#cvx').addEventListener('click',()=>$('#cvdlg').close());
 $('#navcv').addEventListener('click',e=>{e.preventDefault();$('#cvdlg').showModal()});
 
 /* ---------- hire badge ---------- */
-$('#hire').innerHTML=`<svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" fill="#f037a5" stroke="#171513" stroke-width="2"/><g class="spin"><text font-family="Archivo, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.5" fill="#151313"><textPath href="#circ">OPEN TO ROLES · 2026 · SEE MY CV · </textPath></text></g><g transform="translate(40 40) scale(5)">${PX.smile.map((r,y)=>[...r].map((c,x)=>c==='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#151313"/>`:'').join('')).join('')}</g></svg>`;
+$('#hire').innerHTML=`<svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" fill="#f037a5" stroke="#171513" stroke-width="2"/><g class="spin"><text font-family="Archivo, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.5" fill="#151313"><textPath href="#circ">RENUKA JOAG · 2026 · SEE MY CV · </textPath></text></g><g transform="translate(40 40) scale(5)">${PX.smile.map((r,y)=>[...r].map((c,x)=>c==='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="#151313"/>`:'').join('')).join('')}</g></svg>`;
 {const ez=document.querySelector('#vote');if(ez)new IntersectionObserver(es=>document.body.classList.toggle('endzone',es[0].isIntersecting),{rootMargin:'0px 0px -30% 0px'}).observe(ez)}
 $('#hire').addEventListener('click',()=>{sfx.thock();$('#cvdlg').showModal()});
 
